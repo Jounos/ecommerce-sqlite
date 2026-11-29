@@ -3,8 +3,8 @@
 <%= render @fornecedor %>
 
 <div>
-  <%= link_to "Edit this fornecedor", edit_fornecedor_path(@fornecedor) %> |
-  <%= link_to "Back to fornecedores", fornecedores_path %>
+  <%= link_to "Editar", edit_fornecedor_path(@fornecedor), class: "btn btn-primary" %> |
+  <%= link_to "Voltar", fornecedores_path, class: "btn btn-default" %>
 
-  <%= button_to "Destroy this fornecedor", @fornecedor, method: :delete %>
+  <%= button_to "Danger", @fornecedor, method: :delete, class: "btn btn-danger", form: { style: "display: inline", onsubmit: "return confirm('Tem certeza que deseja apagar?')" } %>
 </div>

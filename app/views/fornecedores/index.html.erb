@@ -8,9 +8,10 @@
   <% @fornecedores.each do |fornecedor| %>
     <%= render fornecedor %>
     <p>
-      <%= link_to "Show this fornecedor", fornecedor %>
+      <%= link_to "Mostrar", fornecedor, class: "btn btn-warning" %>
     </p>
+    <hr>
   <% end %>
 </div>
 
-<%= link_to "New fornecedor", new_fornecedor_path %>
+<%= link_to "New fornecedor", new_fornecedor_path, class: "btn btn-primary" %>
