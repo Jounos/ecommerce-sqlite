@@ -60,6 +60,22 @@
     </header>
 
     <main class="container" style="margin-top: 80px">
+
+      <% if flash[:success] %>
+        <div class="alert alert-success" role="alert">
+          <%= flash[:success] %>
+        </div>
+      <% end %>
+      
+      <% if flash[:error] %>
+        <div class="alert alert-danger">
+            <h2>Confira o erro abaixo</h2>
+            <ul>
+                <li><%= flash[:error] %></li>
+            </ul>
+        </div>
+    <% end %>
+
       <%= yield %>
     </main>
 

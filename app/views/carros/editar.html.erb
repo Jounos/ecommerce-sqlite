@@ -1,17 +1,7 @@
 <section class="text-center container">
     <h1>Mostrando o carro</h1>
-
     <hr>
-
     <div style="text-align: left">
-
-        <form action="<%= carro_alterar_path(@carro.id) %>" method="POST">
-
-            <input type="hidden" name="_method" value="PUT">
-            <%= render "form" %>
-            <hr>  
-            <button type="submit" class="btn btn-primary">Enviar</button>
-            <a href="/carros" class="btn btn-warning">Voltar para a lista</a>
-        </form>
+        <%= render "form", carro: @carro %>
     </div>
 </section>

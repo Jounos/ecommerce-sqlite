@@ -1,3 +1,13 @@
-<div> <strong>Nome</strong>: <input type="text" name="nome" value="<%= @carro&.nome %>"></div>
-<div> <strong>Modelo</strong>: <input type="text" name="modelo" value="<%= @carro&.modelo %>"></div>
-<div> <strong>Ano</strong>: <input type="text" name="ano" value="<%= @carro&.ano %>"></div>
+<form action="<%= carro.new_record? ? carros_criar_path : carro_alterar_path(carro.id) %>" method="POST">
+    <% unless carro.new_record? %>
+        <input type="hidden" name="_method" value="PUT">
+    <% end %>
+    
+    <div> <strong>Nome</strong>: <input type="text" name="nome" value="<%= carro.nome %>"></div>
+    <div> <strong>Modelo</strong>: <input type="text" name="modelo" value="<%= carro.modelo %>"></div>
+    <div> <strong>Ano</strong>: <input type="text" name="ano" value="<%= carro.ano %>"></div>
+    
+    <hr>  
+    <button type="submit" class="btn btn-primary">Enviar</button>
+    <a href="/carros" class="btn btn-warning">Voltar para a lista</a>
+</form>

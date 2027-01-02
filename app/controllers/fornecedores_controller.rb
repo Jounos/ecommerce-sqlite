@@ -25,7 +25,7 @@ class FornecedoresController < ApplicationController
 
     respond_to do |format|
       if @fornecedor.save
-        format.html { redirect_to @fornecedor, notice: "Fornecedor was successfully created." }
+        format.html { redirect_to @fornecedor, notice: "Fornecedor foi criado com sucesso." }
         format.json { render :show, status: :created, location: @fornecedor }
       else
         format.html { render :new, status: :unprocessable_content }
@@ -38,7 +38,7 @@ class FornecedoresController < ApplicationController
   def update
     respond_to do |format|
       if @fornecedor.update(fornecedor_params)
-        format.html { redirect_to @fornecedor, notice: "Fornecedor was successfully updated.", status: :see_other }
+        format.html { redirect_to @fornecedor, notice: "Fornecedor foi atualizado com sucesso.", status: :see_other }
         format.json { render :show, status: :ok, location: @fornecedor }
       else
         format.html { render :edit, status: :unprocessable_content }
@@ -52,19 +52,20 @@ class FornecedoresController < ApplicationController
     @fornecedor.destroy!
 
     respond_to do |format|
-      format.html { redirect_to fornecedores_path, notice: "Fornecedor was successfully destroyed.", status: :see_other }
+      format.html { redirect_to fornecedores_path, notice: "Fornecedor foi apagado com sucesso.", status: :see_other }
       format.json { head :no_content }
     end
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_fornecedor
-      @fornecedor = Fornecedor.find(params[:id])
-    end
 
-    # Only allow a list of trusted parameters through.
-    def fornecedor_params
-      params.require(:fornecedor).permit(:nome, :cnpj, :endereco)
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_fornecedor
+    @fornecedor = Fornecedor.find(params[:id])
+  end
+
+  # Only allow a list of trusted parameters through.
+  def fornecedor_params
+    params.require(:fornecedor).permit(:nome, :cnpj, :endereco)
+  end
 end
